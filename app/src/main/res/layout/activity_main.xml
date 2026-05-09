@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_jarvis_gradient"
+    tools:context=".MainActivity">
+
+    <!-- Grid HUD de fundo -->
+    <com.example.fecchio_heighs.HudGridView
+        android:id="@+id/hudGrid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.4"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Linha decorativa superior -->
+    <View
+        android:id="@+id/topLine"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@color/jarvis_blue"
+        android:alpha="0.5"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Título do App -->
+    <TextView
+        android:id="@+id/appTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textColor="@color/jarvis_blue"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:shadowColor="#00D9FF"
+        android:shadowRadius="12"
+        android:shadowDx="0"
+        android:shadowDy="0"
+        app:layout_constraintTop_toBottomOf="@id/topLine"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp" />
+
+    <!-- Container principal da altitude -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/altitudeCard"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="40dp"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintTop_toBottomOf="@id/appTitle"
+        app:layout_constraintBottom_toTopOf="@id/bottomInfo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.85"
+        app:layout_constraintHeight_percent="0.5">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/card_glow_border">
+
+            <!-- Label Altitude -->
+            <TextView
+                android:id="@+id/altitudeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/altitude_label"
+                android:textColor="@color/text_secondary"
+                android:textSize="18sp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="30dp" />
+
+            <!-- Valor da Altitude -->
+            <TextView
+                android:id="@+id/altitudeValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="---"
+                android:textColor="@color/jarvis_blue"
+                android:textSize="72sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:shadowColor="#00D9FF"
+                android:shadowRadius="20"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                app:layout_constraintTop_toBottomOf="@id/altitudeLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="20dp" />
+
+            <!-- Unidade -->
+            <TextView
+                android:id="@+id/altitudeUnit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/meters_unit"
+                android:textColor="@color/text_secondary"
+                android:textSize="24sp"
+                android:fontFamily="monospace"
+                app:layout_constraintTop_toBottomOf="@id/altitudeValue"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="10dp" />
+
+            <!-- Indicador de precisão -->
+            <TextView
+                android:id="@+id/accuracyText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/accuracy_unknown"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                app:layout_constraintBottom_toTopOf="@id/altitudeSourceText"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginBottom="4dp" />
+
+            <!-- Fonte da altitude -->
+            <TextView
+                android:id="@+id/altitudeSourceText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/jarvis_dark_blue"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Corner brackets HUD -->
+            <ImageView
+                android:id="@+id/cornerTL"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/corner_bracket_tl"
+                android:layout_margin="8dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <ImageView
+                android:id="@+id/cornerTR"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/corner_bracket_tr"
+                android:layout_margin="8dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <ImageView
+                android:id="@+id/cornerBL"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/corner_bracket_bl"
+                android:layout_margin="8dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <ImageView
+                android:id="@+id/cornerBR"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/corner_bracket_br"
+                android:layout_margin="8dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Container inferior com informações -->
+    <LinearLayout
+        android:id="@+id/bottomInfo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.9">
+
+        <!-- Status GPS -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <View
+                android:id="@+id/gpsIndicator"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/gps_indicator_glow"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/gpsStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/searching_gps"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Coordenadas -->
+        <TextView
+            android:id="@+id/coordinatesText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Lat: --, Lon: --"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:layout_marginTop="5dp" />
+
+    </LinearLayout>
+
+    <!-- Linha decorativa inferior -->
+    <View
+        android:id="@+id/bottomLine"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@color/jarvis_blue"
+        android:alpha="0.5"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Scan line sutil -->
+    <View
+        android:id="@+id/mainScanLine"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@drawable/scan_line_gradient"
+        android:alpha="0.3"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

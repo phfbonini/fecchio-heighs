@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rotate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromDegrees="0"
+    android:toDegrees="360"
+    android:pivotX="50%"
+    android:pivotY="50%">
+    <shape
+        android:shape="ring"
+        android:useLevel="false"
+        android:innerRadiusRatio="3"
+        android:thicknessRatio="8">
+        <gradient
+            android:type="sweep"
+            android:startColor="#0000D9FF"
+            android:centerColor="#8800D9FF"
+            android:endColor="#FF00D9FF" />
+    </shape>
+</rotate>

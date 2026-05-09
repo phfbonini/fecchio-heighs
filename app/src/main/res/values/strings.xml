@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Fecchio Heighs</string>
+    <string name="welcome_message">Bem vindo Sr Fecchio</string>
+    <string name="altitude_label">Altitude</string>
+    <string name="meters_unit">m</string>
+    <string name="feet_unit">ft</string>
+    <string name="searching_gps">Buscando sinal GPS…</string>
+    <string name="gps_connected">GPS Conectado</string>
+    <string name="gps_disconnected">GPS Desconectado</string>
+    <string name="location_permission_required">Permissão de localização necessária</string>
+    <string name="source_barometer_calibrated">Barômetro (calibrado)</string>
+    <string name="source_barometer_uncalibrated">Barômetro (não calibrado)</string>
+    <string name="source_gps">GPS</string>
+    <string name="accuracy_format">Precisão vertical: ±%.1f m</string>
+    <string name="accuracy_unknown">Precisão: --</string>
+</resources>
